@@ -19,6 +19,7 @@ Portfólio profissional em português do Brasil, com uma versão secundária em 
 | `wrangler.jsonc` | Configuração do Cloudflare Workers e pasta de publicação |
 | `_headers` | Cabeçalhos de segurança aplicados pelo Cloudflare aos arquivos estáticos |
 | `scripts/build.mjs` | Prepara os arquivos públicos e as regras de cabeçalho em `dist/` |
+| `ANP/` | Painel de preços de combustíveis (renatodeandrade.com/ANP), gerado pelo repositório `anp-combustiveis`; não editar à mão |
 | `docs/REVIEW.md` | Diagnóstico do original, decisões e próxima etapa |
 
 Sem frameworks, dependências de execução, fontes remotas ou compilação de código. A preparação para publicação apenas copia os arquivos públicos. A página funciona sem JavaScript; nesse caso, a navegação permanece expandida e a observação astronômica aparece como imagem estática. A abertura e a capa do No Balcão são ilustrações vetoriais/CSS decorativas. O card Caça-Asteroides usa um recorte de vídeo fornecido pelo proprietário, rotulado como exemplo de observação; detalhes em `assets/README.md`.
@@ -70,6 +71,7 @@ O último comando valida a publicação sem enviá-la à conta. A publicação r
 - O GIF tem botão Reproduzir/Pausar ou Play/Pause, toca apenas quando visível e respeita `prefers-reduced-motion`. Textos e rótulos acessíveis vêm dos atributos `data-*` do botão em cada HTML. A escolha de pausa permanece ao sair e voltar ao card; sem JavaScript, há apenas a imagem estática.
 - As entradas de seção acontecem uma vez. A reação ao ponteiro se limita à arte do topo; não altera a rolagem.
 - Ao adicionar novas imagens, inclua os caminhos na lista de `scripts/build.mjs`.
+- A pasta `ANP/` é substituída inteira a cada atualização dos dados da ANP (`scripts/publicar.sh` do repositório `anp-combustiveis`). Não há link entre o painel e a página inicial, por decisão do proprietário. O `connect-src 'self'` em `_headers` existe para o painel carregar seus arquivos de dados.
 
 ## Validação da versão bilíngue
 
